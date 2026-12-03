@@ -1,12 +1,15 @@
+import { useState } from "react";
 const formatPrice = (price) =>
     new Intl.NumberFormat("es-EC", {
         style: "currency",
         currency: "USD",
     }).format(price);
 const MenuItem = ({ menuItem }) => {
-    console.log("render");
+    const [soldOut, setSoldOut] = useState(!menuItem.inStock);
+    const [veces, setVeces] = useState(0);
     const handleSoldOut = () => {
-        console.log(`Se marcó como agotado: ${menuItem.iceCream.name}`);
+        setSoldOut(true);
+        setVeces(veces + 1);
     };
     const handleViewDetails = () => {
         console.log(menuItem.id);
@@ -26,12 +29,13 @@ const MenuItem = ({ menuItem }) => {
             <p className="menu-item-price">
                 {formatPrice(menuItem.price)}
             </p>
-            <p className="menu-item-stock">
-                {menuItem.inStock ? "Disponible hoy" : "Agotado"}
+            <p className="menu-item-stock" aria-live="polite">
+                {soldOut ? "Agotado" : "Disponible hoy"}
             </p>
-            <button type="button" onClick={handleSoldOut}>
+            <button type="button" onClick={handleSoldOut} disabled={soldOut}>
                 Marcar como agotado
             </button>
+            <p>Veces pulsado: {veces}</p>
             <button type="button" onClick={handleViewDetails}>
                 Ver ficha
             </button>

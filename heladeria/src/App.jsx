@@ -11,7 +11,7 @@ const menuItem = {
     },
     price: 12,
     description: "Mora de Ambato con un toque de limón.",
-    inStock: false,
+    inStock: true,
 };
 const App = () => (
     <>
